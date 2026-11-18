@@ -3,8 +3,20 @@ import { ForbiddenError, UnauthorizedError } from "./account";
 
 export async function isCallerSuperAdmin(userId: string): Promise<boolean> {
   const supabase = await createClient();
-  const { data } = await supabase.rpc("is_super_admin", { p_user_id: userId });
-  return Boolean(data);
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("is_super_admin")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (profile?.is_super_admin) return true;
+
+  const { data: rpcData, error: rpcErr } = await supabase.rpc("is_super_admin", {
+    p_user_id: userId,
+  });
+  if (!rpcErr && Boolean(rpcData)) return true;
+
+  return false;
 }
 
 export async function requireSuperAdmin() {
@@ -18,11 +30,9 @@ export async function requireSuperAdmin() {
     throw new UnauthorizedError();
   }
 
-  const { data: isSuper, error: rpcErr } = await supabase.rpc("is_super_admin", {
-    p_user_id: user.id,
-  });
+  const isSuper = await isCallerSuperAdmin(user.id);
 
-  if (rpcErr || !isSuper) {
+  if (!isSuper) {
     throw new ForbiddenError("Super Admin privileges required to access this resource.");
   }
 

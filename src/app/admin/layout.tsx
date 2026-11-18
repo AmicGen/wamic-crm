@@ -23,10 +23,25 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     redirect("/login");
   }
 
-  const { data: isSuper } = await supabase.rpc("is_super_admin", {
-    p_user_id: user.id,
-  });
+  // Dual-layer authorization: Direct profiles.is_super_admin + RPC fallback
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("is_super_admin")
+    .eq("user_id", user.id)
+    .maybeSingle();
 
+  let isSuper = Boolean(profile?.is_super_admin);
+
+  if (!isSuper) {
+    const { data: rpcSuper, error: rpcErr } = await supabase.rpc("is_super_admin", {
+      p_user_id: user.id,
+    });
+    if (!rpcErr && rpcSuper) {
+      isSuper = true;
+    }
+  }
+
+  // Unauthorized users are silently redirected to dashboard (they cannot view or probe admin panel)
   if (!isSuper) {
     redirect("/dashboard");
   }
