@@ -91,9 +91,6 @@ export default function ForgotPasswordPage() {
       </div>
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            <Logo variant="symbol" size="sm" />
-          </div>
           <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
           <CardDescription className="text-muted-foreground">
             {t("desc")}
@@ -141,7 +138,7 @@ export default function ForgotPasswordPage() {
         </CardContent>
       </Card>
       <p className="mt-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} AmicGen Technologies. All rights reserved.
+        © {new Date().getFullYear()} AmicGen Inc. All rights reserved.
       </p>
     </div>
   );

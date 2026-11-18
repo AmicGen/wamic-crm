@@ -618,20 +618,20 @@ export function WhatsAppConfig() {
       {/* Main config form */}
       <div className="space-y-6">
         {/* BYOW (Bring Your Own WhatsApp) Model Banner */}
-        <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/30 via-slate-900/60 to-slate-900/40 p-5 space-y-4 shadow-sm">
+        <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.06] via-card to-primary/[0.02] p-5 space-y-4 shadow-xs dark:from-primary/[0.10] dark:via-card dark:to-primary/[0.03]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary shrink-0">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-foreground dark:text-white flex items-center gap-2">
                   Bring Your Own WhatsApp (BYOW) Model
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary border border-primary/25">
                     Zero Markup
                   </span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-muted-foreground dark:text-slate-400">
                   Direct Meta billing, private credentials, and dedicated phone number ownership.
                 </p>
               </div>
@@ -639,31 +639,31 @@ export function WhatsAppConfig() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5">
-              <CreditCard className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-card border border-border/80 shadow-xs dark:bg-card/60 dark:border-border/60 flex items-start gap-2.5">
+              <CreditCard className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <h4 className="text-xs font-semibold text-white">Direct Meta Billing</h4>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                <h4 className="text-xs font-semibold text-foreground dark:text-white">Direct Meta Billing</h4>
+                <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-0.5 leading-snug">
                   Conversation charges (~₹0.40–₹0.80) are charged straight to your linked card in Meta Business Manager.
                 </p>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5">
-              <Smartphone className="h-4 w-4 text-cyan-400 mt-0.5 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-card border border-border/80 shadow-xs dark:bg-card/60 dark:border-border/60 flex items-start gap-2.5">
+              <Smartphone className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <h4 className="text-xs font-semibold text-white">100% Brand Ownership</h4>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                <h4 className="text-xs font-semibold text-foreground dark:text-white">100% Brand Ownership</h4>
+                <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-0.5 leading-snug">
                   You own your WhatsApp Business number, Green Tick verification, and client conversation history.
                 </p>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5">
-              <Lock className="h-4 w-4 text-purple-400 mt-0.5 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-card border border-border/80 shadow-xs dark:bg-card/60 dark:border-border/60 flex items-start gap-2.5">
+              <Lock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <h4 className="text-xs font-semibold text-white">AES-256 GCM Storage</h4>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                <h4 className="text-xs font-semibold text-foreground dark:text-white">AES-256 GCM Storage</h4>
+                <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-0.5 leading-snug">
                   Your Meta Access Token is encrypted before writing to database storage. Nobody else can view it.
                 </p>
               </div>
@@ -1034,10 +1034,10 @@ export function WhatsAppConfig() {
                 Meta Webhook Subscription Fields (Required):
               </p>
               <div className="flex flex-wrap gap-2 pt-0.5">
-                <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400 font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-primary/10 border border-primary/25 font-mono text-[11px] text-primary font-semibold">
                   messages
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-300">
+                <span className="px-2.5 py-1 rounded-md bg-muted border border-border font-mono text-[11px] text-foreground">
                   message_template_status_update
                 </span>
               </div>
@@ -1143,10 +1143,10 @@ export function WhatsAppConfig() {
 
         {/* Live Outbound WhatsApp Test Ping Card */}
         {config && (
-          <Card className="border-emerald-500/25 bg-emerald-950/10 shadow-sm">
+          <Card className="border-primary/20 bg-primary/[0.03] shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base text-foreground flex items-center gap-2">
-                <Send className="size-4 text-emerald-400" />
+                <Send className="size-4 text-primary" />
                 Send Test WhatsApp Message (Live Verification)
               </CardTitle>
               <CardDescription className="text-muted-foreground text-xs">
@@ -1166,7 +1166,7 @@ export function WhatsAppConfig() {
                   type="button"
                   onClick={handleSendTestMessage}
                   disabled={sendingTest}
-                  className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-2 shadow-sm"
+                  className="shrink-0 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold flex items-center gap-2 shadow-sm"
                 >
                   {sendingTest ? (
                     <>

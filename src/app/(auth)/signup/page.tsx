@@ -147,13 +147,11 @@ function SignupPageInner() {
       </div>
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            {inviteToken ? (
+          {inviteToken && (
+            <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <UsersRound className="h-6 w-6 text-primary" />
-            ) : (
-              <Logo variant="symbol" size="sm" />
-            )}
-          </div>
+            </div>
+          )}
           <CardTitle className="text-xl text-foreground">
             {inviteToken ? t("titleJoin") : t("title")}
           </CardTitle>
@@ -254,7 +252,7 @@ function SignupPageInner() {
         </CardContent>
       </Card>
       <p className="mt-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} AmicGen Technologies. All rights reserved.
+        © {new Date().getFullYear()} AmicGen Inc. All rights reserved.
       </p>
     </div>
   );

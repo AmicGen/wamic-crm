@@ -4,20 +4,21 @@ import { cn } from "@/lib/utils";
 
 export interface LogoProps {
   /**
-   * "full" renders the full horizontal logo (symbol + "Wamic by AmicGen").
-   * "symbol" renders only the square squircle app icon.
+   * "full" renders the official squircle icon with crisp vector typography ("Wamic by AmicGen").
+   * "image" renders the raster horizontal logo image.
+   * "symbol" renders only the squircle app icon.
    * Default: "full"
    */
-  variant?: "full" | "symbol";
+  variant?: "full" | "image" | "symbol";
 
   /**
    * Preset sizes:
-   * - "xs": h-6 (24px)
-   * - "sm": h-[30px] (30px) - ideal for desktop sidebars
-   * - "md": h-9 (36px) - standard header
-   * - "lg": h-11 (44px) - auth headers
-   * - "xl": h-14 (56px) - hero screens
-   * Default: "md"
+   * - "xs": 24px
+   * - "sm": 32px (ideal for standard sidebar & top header)
+   * - "md": 38px
+   * - "lg": 46px (ideal for auth page headers)
+   * - "xl": 56px (hero screens)
+   * Default: "sm"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -37,103 +38,168 @@ export interface LogoProps {
   href?: string;
 
   /**
-   * Optional force mode: "dark" or "light".
-   * Defaults to automatic CSS-based detection (zero flash on hydration).
+   * Whether to show "by AmicGen" subtitle in "full" variant. Default: true.
+   */
+  showSubtitle?: boolean;
+
+  /**
+   * Force mode for "image" variant: "dark" or "light".
    */
   forceMode?: "dark" | "light";
 }
 
-const fullDimensions = {
-  xs: { width: 80, height: 24 },
-  sm: { width: 100, height: 30 },
-  md: { width: 120, height: 36 },
-  lg: { width: 146, height: 44 },
-  xl: { width: 186, height: 56 },
-} as const;
-
-const symbolDimensions = {
-  xs: { width: 24, height: 24 },
-  sm: { width: 30, height: 30 },
-  md: { width: 36, height: 36 },
-  lg: { width: 44, height: 44 },
-  xl: { width: 56, height: 56 },
+const sizeConfig = {
+  xs: {
+    icon: 24,
+    titleClass: "text-sm font-bold",
+    subClass: "text-[9px] font-semibold tracking-wider",
+    gapClass: "gap-2",
+    bannerWidth: 80,
+    bannerHeight: 24,
+  },
+  sm: {
+    icon: 32,
+    titleClass: "text-base font-bold",
+    subClass: "text-[10px] font-semibold tracking-wide",
+    gapClass: "gap-2.5",
+    bannerWidth: 104,
+    bannerHeight: 31,
+  },
+  md: {
+    icon: 40,
+    titleClass: "text-lg font-bold",
+    subClass: "text-[11px] font-semibold tracking-wide",
+    gapClass: "gap-3",
+    bannerWidth: 130,
+    bannerHeight: 40,
+  },
+  lg: {
+    icon: 46,
+    titleClass: "text-2xl font-extrabold",
+    subClass: "text-xs font-semibold tracking-wider",
+    gapClass: "gap-3.5",
+    bannerWidth: 154,
+    bannerHeight: 46,
+  },
+  xl: {
+    icon: 56,
+    titleClass: "text-3xl font-extrabold",
+    subClass: "text-sm font-semibold tracking-wider",
+    gapClass: "gap-4",
+    bannerWidth: 186,
+    bannerHeight: 56,
+  },
 } as const;
 
 export function Logo({
   variant = "full",
-  size = "md",
+  size = "sm",
   className,
   priority = false,
   href,
+  showSubtitle = true,
   forceMode,
 }: LogoProps) {
+  const config = sizeConfig[size];
+
   const content = (() => {
     if (variant === "symbol") {
-      const dims = symbolDimensions[size];
       return (
         <Image
           src="/wamic-symbol.png"
           alt="Wamic"
-          width={dims.width}
-          height={dims.height}
+          width={config.icon}
+          height={config.icon}
           priority={priority}
-          className="object-contain"
-          style={{ width: dims.width, height: dims.height }}
+          className="rounded-xl object-contain shrink-0 shadow-xs"
+          style={{ width: config.icon, height: config.icon }}
         />
       );
     }
 
-    const dims = fullDimensions[size];
-
-    if (forceMode === "dark") {
+    if (variant === "image") {
+      if (forceMode === "dark") {
+        return (
+          <Image
+            src="/wamic-logo-dark.png"
+            alt="Wamic — AI WhatsApp CRM"
+            width={config.bannerWidth}
+            height={config.bannerHeight}
+            priority={priority}
+            className="object-contain"
+            style={{ height: config.bannerHeight, width: "auto" }}
+          />
+        );
+      }
+      if (forceMode === "light") {
+        return (
+          <Image
+            src="/wamic-logo-light.png"
+            alt="Wamic — AI WhatsApp CRM"
+            width={config.bannerWidth}
+            height={config.bannerHeight}
+            priority={priority}
+            className="object-contain"
+            style={{ height: config.bannerHeight, width: "auto" }}
+          />
+        );
+      }
       return (
-        <Image
-          src="/wamic-logo-dark.png"
-          alt="Wamic — AI WhatsApp CRM"
-          width={dims.width}
-          height={dims.height}
-          priority={priority}
-          className="object-contain"
-          style={{ height: dims.height, width: "auto" }}
-        />
+        <div className="relative inline-flex items-center">
+          <Image
+            src="/wamic-logo-dark.png"
+            alt="Wamic — AI WhatsApp CRM"
+            width={config.bannerWidth}
+            height={config.bannerHeight}
+            priority={priority}
+            className="wamic-logo-dark object-contain"
+            style={{ height: config.bannerHeight, width: "auto" }}
+          />
+          <Image
+            src="/wamic-logo-light.png"
+            alt="Wamic — AI WhatsApp CRM"
+            width={config.bannerWidth}
+            height={config.bannerHeight}
+            priority={priority}
+            className="wamic-logo-light object-contain"
+            style={{ height: config.bannerHeight, width: "auto" }}
+          />
+        </div>
       );
     }
 
-    if (forceMode === "light") {
-      return (
-        <Image
-          src="/wamic-logo-light.png"
-          alt="Wamic — AI WhatsApp CRM"
-          width={dims.width}
-          height={dims.height}
-          priority={priority}
-          className="object-contain"
-          style={{ height: dims.height, width: "auto" }}
-        />
-      );
-    }
-
-    // Default: automatic CSS-driven dark/light mode switching with zero JS flash
+    // Default "full": Official squircle icon + razor-sharp vector typography
     return (
-      <div className="relative inline-flex items-center">
+      <div className={cn("flex items-center select-none", config.gapClass)}>
         <Image
-          src="/wamic-logo-dark.png"
-          alt="Wamic — AI WhatsApp CRM"
-          width={dims.width}
-          height={dims.height}
+          src="/wamic-symbol.png"
+          alt="Wamic"
+          width={config.icon}
+          height={config.icon}
           priority={priority}
-          className="wamic-logo-dark object-contain"
-          style={{ height: dims.height, width: "auto" }}
+          className="rounded-xl object-contain shrink-0 shadow-xs transition group-hover:scale-105"
+          style={{ width: config.icon, height: config.icon }}
         />
-        <Image
-          src="/wamic-logo-light.png"
-          alt="Wamic — AI WhatsApp CRM"
-          width={dims.width}
-          height={dims.height}
-          priority={priority}
-          className="wamic-logo-light object-contain"
-          style={{ height: dims.height, width: "auto" }}
-        />
+        <div className="flex flex-col justify-center leading-none">
+          <span
+            className={cn(
+              "tracking-tight text-foreground transition-colors",
+              config.titleClass,
+            )}
+          >
+            Wamic
+          </span>
+          {showSubtitle && (
+            <span
+              className={cn(
+                "text-primary mt-0.5 transition-colors",
+                config.subClass,
+              )}
+            >
+              by AmicGen
+            </span>
+          )}
+        </div>
       </div>
     );
   })();
@@ -143,7 +209,7 @@ export function Logo({
       <Link
         href={href}
         className={cn(
-          "inline-flex items-center shrink-0 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg",
+          "group inline-flex items-center shrink-0 transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl",
           className,
         )}
       >
