@@ -246,14 +246,28 @@ html[data-theme="rose"] {
 
 /* Wamic brand logo auto dark/light switching */
 .wamic-logo-dark {
-  display: block;
+  display: block !important;
 }
 .wamic-logo-light {
-  display: none;
-}
-html[data-mode="light"] .wamic-logo-dark {
   display: none !important;
 }
-html[data-mode="light"] .wamic-logo-light {
+
+html[data-mode="light"] .wamic-logo-dark,
+html:not([data-mode="dark"]):not(.dark) .wamic-logo-dark {
+  display: none !important;
+}
+
+html[data-mode="light"] .wamic-logo-light,
+html:not([data-mode="dark"]):not(.dark) .wamic-logo-light {
   display: block !important;
+}
+
+html[data-mode="dark"] .wamic-logo-dark,
+html.dark .wamic-logo-dark {
+  display: block !important;
+}
+
+html[data-mode="dark"] .wamic-logo-light,
+html.dark .wamic-logo-light {
+  display: none !important;
 }

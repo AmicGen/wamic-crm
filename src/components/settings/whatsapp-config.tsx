@@ -617,56 +617,44 @@ export function WhatsAppConfig() {
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
       {/* Main config form */}
       <div className="space-y-6">
-        {/* BYOW (Bring Your Own WhatsApp) Model Banner */}
-        <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.06] via-card to-primary/[0.02] p-5 space-y-4 shadow-xs dark:from-primary/[0.10] dark:via-card dark:to-primary/[0.03]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* BYOW (Bring Your Own WhatsApp) Model Banner — Minimalist & Premium */}
+        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-r from-primary/[0.05] via-card to-card p-4 sm:p-5 shadow-xs transition-all hover:border-primary/30">
+          <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary shrink-0">
-                <ShieldCheck className="h-5 w-5" />
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+                <ShieldCheck className="size-4.5" />
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-foreground dark:text-white flex items-center gap-2">
-                  Bring Your Own WhatsApp (BYOW) Model
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary border border-primary/25">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-sm font-semibold tracking-tight text-foreground">
+                    Bring Your Own WhatsApp (BYOW)
+                  </h3>
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
                     Zero Markup
                   </span>
-                </h3>
-                <p className="text-xs text-muted-foreground dark:text-slate-400">
-                  Direct Meta billing, private credentials, and dedicated phone number ownership.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div className="p-3.5 rounded-xl bg-card border border-border/80 shadow-xs dark:bg-card/60 dark:border-border/60 flex items-start gap-2.5">
-              <CreditCard className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-              <div>
-                <h4 className="text-xs font-semibold text-foreground dark:text-white">Direct Meta Billing</h4>
-                <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-0.5 leading-snug">
-                  Conversation charges (~₹0.40–₹0.80) are charged straight to your linked card in Meta Business Manager.
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Connect direct to Meta Cloud API. You own your phone number and pay conversation fees straight to Meta.
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-card border border-border/80 shadow-xs dark:bg-card/60 dark:border-border/60 flex items-start gap-2.5">
-              <Smartphone className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-              <div>
-                <h4 className="text-xs font-semibold text-foreground dark:text-white">100% Brand Ownership</h4>
-                <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-0.5 leading-snug">
-                  You own your WhatsApp Business number, Green Tick verification, and client conversation history.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-card border border-border/80 shadow-xs dark:bg-card/60 dark:border-border/60 flex items-start gap-2.5">
-              <Lock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-              <div>
-                <h4 className="text-xs font-semibold text-foreground dark:text-white">AES-256 GCM Storage</h4>
-                <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-0.5 leading-snug">
-                  Your Meta Access Token is encrypted before writing to database storage. Nobody else can view it.
-                </p>
-              </div>
+            {/* Clean, horizontal, non-cluttered trust indicators */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground pt-1 lg:pt-0 lg:shrink-0">
+              <span className="inline-flex items-center gap-1.5">
+                <CreditCard className="size-3.5 text-primary shrink-0" />
+                <span>Direct Meta Billing</span>
+              </span>
+              <span className="hidden text-border/80 sm:inline">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Smartphone className="size-3.5 text-primary shrink-0" />
+                <span>100% Brand Ownership</span>
+              </span>
+              <span className="hidden text-border/80 sm:inline">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="size-3.5 text-primary shrink-0" />
+                <span>AES-256 Storage</span>
+              </span>
             </div>
           </div>
         </div>
