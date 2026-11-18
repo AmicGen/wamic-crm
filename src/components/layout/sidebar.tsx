@@ -378,18 +378,6 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                 <Settings className="size-4" />
                 {t("menuSettings")}
               </DropdownMenuItem>
-              <DropdownMenuItem
-                render={
-                  <Link
-                    href="/admin"
-                    onClick={onClose}
-                    className="text-emerald-500 font-semibold focus:bg-emerald-500/10 focus:text-emerald-400"
-                  />
-                }
-              >
-                <Shield className="size-4 text-emerald-500" />
-                Agency Super Admin
-              </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-border" />
               <DropdownMenuItem
                 onClick={signOut}
