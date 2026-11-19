@@ -825,138 +825,133 @@ export function WhatsAppConfig() {
           )}
         </div>
 
-        {/* API Credentials */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-foreground">{t('apiCredentialsTitle')}</CardTitle>
-            <CardDescription className="text-muted-foreground">
+        {/* Main API & Webhook Configuration Card — Unified, Clean & Premium */}
+        <Card className="border-border shadow-xs">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-foreground text-base font-semibold">
+              {t('apiCredentialsTitle')}
+            </CardTitle>
+            <CardDescription className="text-muted-foreground text-xs">
               {t('apiCredentialsDesc')}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('phoneNumberId')}</Label>
-              <Input
-                placeholder={t('phoneNumberIdPlaceholder')}
-                value={phoneNumberId}
-                onChange={(e) => setPhoneNumberId(e.target.value)}
-                className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('wabaId')}</Label>
-              <Input
-                placeholder={t('wabaIdPlaceholder')}
-                value={wabaId}
-                onChange={(e) => setWabaId(e.target.value)}
-                className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('accessToken')}</Label>
-              <div className="relative">
+          <CardContent className="space-y-5">
+            {/* 2-Column Responsive Grid for Credentials */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label className="text-xs font-medium text-foreground">{t('phoneNumberId')}</Label>
                 <Input
-                  type={showToken ? 'text' : 'password'}
-                  placeholder={t('accessTokenPlaceholder')}
-                  value={accessToken}
-                  onChange={(e) => {
-                    setAccessToken(e.target.value);
-                    setTokenEdited(true);
-                  }}
-                  onFocus={() => {
-                    if (accessToken === MASKED_TOKEN) {
-                      setAccessToken('');
+                  placeholder={t('phoneNumberIdPlaceholder')}
+                  value={phoneNumberId}
+                  onChange={(e) => setPhoneNumberId(e.target.value)}
+                  className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground/70 text-sm font-mono"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-xs font-medium text-foreground">{t('wabaId')}</Label>
+                <Input
+                  placeholder={t('wabaIdPlaceholder')}
+                  value={wabaId}
+                  onChange={(e) => setWabaId(e.target.value)}
+                  className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground/70 text-sm font-mono"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-xs font-medium text-foreground">{t('accessToken')}</Label>
+                <div className="relative">
+                  <Input
+                    type={showToken ? 'text' : 'password'}
+                    placeholder={t('accessTokenPlaceholder')}
+                    value={accessToken}
+                    onChange={(e) => {
+                      setAccessToken(e.target.value);
                       setTokenEdited(true);
-                    }
-                  }}
-                  className="bg-muted border-border text-foreground placeholder:text-muted-foreground pr-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowToken(!showToken)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {showToken ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                </button>
-              </div>
-              {config && !tokenEdited && (
-                <p className="text-xs text-muted-foreground">
-                  {t('tokenHidden')}
-                </p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label className="text-muted-foreground">{t('webhookVerifyToken')}</Label>
-                <button
-                  type="button"
-                  onClick={handleGenerateVerifyToken}
-                  className="text-xs font-medium text-primary hover:text-primary/80 flex items-center gap-1.5 transition"
-                >
-                  <Sparkles className="size-3" />
-                  Auto-Generate Token
-                </button>
-              </div>
-              <div className="flex gap-2">
-                <Input
-                  placeholder={t('webhookVerifyTokenPlaceholder')}
-                  value={verifyToken}
-                  onChange={(e) => {
-                    setVerifyToken(e.target.value);
-                    setVerifyEdited(true);
-                  }}
-                  onFocus={() => {
-                    if (verifyToken === MASKED_TOKEN) {
-                      setVerifyToken('');
-                      setVerifyEdited(true);
-                    }
-                  }}
-                  className="bg-muted border-border text-foreground placeholder:text-muted-foreground font-mono"
-                />
-                {verifyToken && verifyToken !== MASKED_TOKEN && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    onClick={() => {
-                      navigator.clipboard.writeText(verifyToken);
-                      toast.success('Verify token copied to clipboard');
                     }}
-                    className="shrink-0 border-border text-muted-foreground hover:text-foreground hover:bg-muted"
-                    title="Copy Verify Token"
+                    onFocus={() => {
+                      if (accessToken === MASKED_TOKEN) {
+                        setAccessToken('');
+                        setTokenEdited(true);
+                      }
+                    }}
+                    className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground/70 pr-10 text-sm font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowToken(!showToken)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    <Copy className="size-4" />
-                  </Button>
+                    {showToken ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </button>
+                </div>
+                {config && !tokenEdited && (
+                  <p className="text-[11px] text-muted-foreground">
+                    {t('tokenHidden')}
+                  </p>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">
-                {config?.verify_token && !verifyEdited
-                  ? t('webhookVerifyTokenSaved')
-                  : t('webhookVerifyTokenHint')}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
 
-        {/* Webhook URL & Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-foreground">{t('webhookTitle')}</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              Configure this callback endpoint in your Meta Developer App to receive customer chats in real-time.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('webhookUrl')}</Label>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs font-medium text-foreground">{t('webhookVerifyToken')}</Label>
+                  <button
+                    type="button"
+                    onClick={handleGenerateVerifyToken}
+                    className="text-[11px] font-medium text-primary hover:text-primary/80 flex items-center gap-1 transition"
+                  >
+                    <Sparkles className="size-3" />
+                    Auto-Generate
+                  </button>
+                </div>
+                <div className="flex gap-2">
+                  <Input
+                    placeholder={t('webhookVerifyTokenPlaceholder')}
+                    value={verifyToken}
+                    onChange={(e) => {
+                      setVerifyToken(e.target.value);
+                      setVerifyEdited(true);
+                    }}
+                    onFocus={() => {
+                      if (verifyToken === MASKED_TOKEN) {
+                        setVerifyToken('');
+                        setVerifyEdited(true);
+                      }
+                    }}
+                    className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground/70 font-mono text-sm"
+                  />
+                  {verifyToken && verifyToken !== MASKED_TOKEN && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      onClick={() => {
+                        navigator.clipboard.writeText(verifyToken);
+                        toast.success('Verify token copied to clipboard');
+                      }}
+                      className="shrink-0 border-border text-muted-foreground hover:text-foreground hover:bg-muted"
+                      title="Copy Verify Token"
+                    >
+                      <Copy className="size-4" />
+                    </Button>
+                  )}
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  {config?.verify_token && !verifyEdited
+                    ? t('webhookVerifyTokenSaved')
+                    : t('webhookVerifyTokenHint')}
+                </p>
+              </div>
+            </div>
+
+            {/* Clean Section Divider: Webhook Endpoint */}
+            <div className="border-t border-border/80 pt-4 space-y-2">
+              <Label className="text-xs font-medium text-foreground">{t('webhookUrl')}</Label>
               <div className="flex gap-2">
                 <Input
                   readOnly
                   value={webhookUrl}
-                  className="bg-muted border-border text-muted-foreground font-mono text-sm"
+                  className="bg-muted/50 border-border text-muted-foreground font-mono text-xs sm:text-sm"
                 />
                 <Button
                   variant="outline"
@@ -968,157 +963,128 @@ export function WhatsAppConfig() {
                   <Copy className="size-4" />
                 </Button>
               </div>
-            </div>
-
-            <div className="rounded-xl border border-border bg-muted/40 p-3.5 space-y-2 text-xs">
-              <p className="font-semibold text-foreground flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-primary" />
-                Meta Webhook Subscription Fields (Required):
-              </p>
-              <div className="flex flex-wrap gap-2 pt-0.5">
-                <span className="px-2.5 py-1 rounded-md bg-primary/10 border border-primary/25 font-mono text-[11px] text-primary font-semibold">
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5 font-medium text-foreground">
+                  <CheckCircle2 className="size-3.5 text-primary" />
+                  Required Webhook Field:
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 font-mono text-[11px] text-primary font-semibold">
                   messages
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-muted border border-border font-mono text-[11px] text-foreground">
-                  message_template_status_update
-                </span>
+                <span className="text-border hidden sm:inline">•</span>
+                <span className="text-[11px]">Subscribe in Meta Developer App</span>
               </div>
-              <p className="text-[11px] text-muted-foreground">
-                In Meta Developer Dashboard: Go to <strong>WhatsApp &gt; Configuration &gt; Webhook &gt; Manage</strong> and click <strong>Subscribe</strong> for <code className="text-primary font-semibold">messages</code>.
-              </p>
             </div>
-          </CardContent>
-        </Card>
 
-        {/* Attachment retention. Only meaningful once a number is
-            connected, since it governs what the webhook does with
-            inbound media. */}
-        {config && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-foreground">{t('mediaTitle')}</CardTitle>
-              <CardDescription className="text-muted-foreground">
-                {t('mediaDesc')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    {t('mirrorInbound')}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t('mirrorInboundDesc')}
-                  </p>
-                  {!mirrorMedia && (
-                    <p className="mt-1 text-xs text-amber-600 dark:text-amber-500">
-                      {t('mirrorInboundOffWarning')}
+            {/* Inbound Media Mirroring (when config exists) */}
+            {config && (
+              <div className="border-t border-border/80 pt-4">
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 bg-muted/20 p-3.5">
+                  <div className="space-y-0.5">
+                    <p className="text-sm font-medium text-foreground">
+                      {t('mirrorInbound')}
                     </p>
-                  )}
+                    <p className="text-xs text-muted-foreground">
+                      {t('mirrorInboundDesc')}
+                    </p>
+                    {!mirrorMedia && (
+                      <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                        {t('mirrorInboundOffWarning')}
+                      </p>
+                    )}
+                  </div>
+                  <Switch
+                    checked={mirrorMedia}
+                    onCheckedChange={handleToggleMirrorMedia}
+                    disabled={savingMirror || !canEditSettings}
+                    aria-label={t('mirrorInbound')}
+                  />
                 </div>
-                <Switch
-                  checked={mirrorMedia}
-                  onCheckedChange={handleToggleMirrorMedia}
-                  disabled={savingMirror || !canEditSettings}
-                  aria-label={t('mirrorInbound')}
-                />
               </div>
-            </CardContent>
-          </Card>
-        )}
+            )}
+          </CardContent>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap gap-3">
-          <Button
-            onClick={handleSave}
-            disabled={saving}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground"
-          >
-            {saving ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {t('saving')}
-              </>
-            ) : (
-              t('saveConfig')
-            )}
-          </Button>
-          <Button
-            variant="outline"
-            onClick={handleTestConnection}
-            disabled={testing || !config}
-            className="border-border text-muted-foreground hover:text-foreground hover:bg-muted"
-          >
-            {testing ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {t('testing')}
-              </>
-            ) : (
-              <>
-                <Zap className="size-4" />
-                {t('testConnection')}
-              </>
-            )}
-          </Button>
-          {config && (
+          {/* Action Footer integrated into the Card */}
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 p-4 sm:p-5 border-t border-border bg-muted/10 rounded-b-xl">
+            <div>
+              {config && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleReset}
+                  disabled={resetting}
+                  className="text-xs text-destructive hover:text-destructive hover:bg-destructive/10 h-8 gap-1.5"
+                >
+                  {resetting ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <RotateCcw className="size-3.5" />
+                  )}
+                  <span>Disconnect & Reset</span>
+                </Button>
+              )}
+            </div>
+
             <Button
-              variant="outline"
-              onClick={handleReset}
-              disabled={resetting}
-              className="border-destructive/30 text-destructive hover:bg-destructive/10 dark:border-destructive/40 dark:text-red-400"
+              onClick={handleSave}
+              disabled={saving}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 shadow-sm"
             >
-              {resetting ? (
+              {saving ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" />
-                  {t('resetting')}
+                  <Loader2 className="size-4 animate-spin mr-1.5" />
+                  {t('saving')}
                 </>
               ) : (
-                <>
-                  <RotateCcw className="size-4" />
-                  {t('resetConfig')}
-                </>
+                t('saveConfig')
               )}
             </Button>
-          )}
-        </div>
+          </div>
+        </Card>
 
-        {/* Live Outbound WhatsApp Test Ping Card */}
+        {/* Sleek Live Test WhatsApp Message Card */}
         {config && (
-          <Card className="border-primary/20 bg-primary/[0.03] shadow-sm">
+          <Card className="border-border shadow-xs">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base text-foreground flex items-center gap-2">
-                <Send className="size-4 text-primary" />
-                Send Test WhatsApp Message (Live Verification)
-              </CardTitle>
-              <CardDescription className="text-muted-foreground text-xs">
-                Send a real-time hello ping to your personal WhatsApp number to verify that your Meta Access Token and credentials are 100% active.
-              </CardDescription>
+              <div className="flex items-center gap-2">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Send className="size-3.5" />
+                </div>
+                <div>
+                  <CardTitle className="text-sm font-semibold text-foreground">
+                    Send Live Test Message
+                  </CardTitle>
+                  <CardDescription className="text-xs text-muted-foreground">
+                    Verify instant end-to-end deliverability to your personal WhatsApp number.
+                  </CardDescription>
+                </div>
+              </div>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <Input
                   type="tel"
-                  placeholder="Recipient phone with country code (e.g. +919876543210)"
+                  placeholder="Recipient phone e.g. +919876543210"
                   value={testRecipient}
                   onChange={(e) => setTestRecipient(e.target.value)}
-                  className="bg-muted border-border text-foreground placeholder:text-muted-foreground font-mono text-xs sm:text-sm"
+                  className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground/70 font-mono text-xs sm:text-sm"
                 />
                 <Button
                   type="button"
                   onClick={handleSendTestMessage}
                   disabled={sendingTest}
-                  className="shrink-0 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold flex items-center gap-2 shadow-sm"
+                  className="shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-9 px-4 shadow-sm"
                 >
                   {sendingTest ? (
                     <>
-                      <Loader2 className="size-4 animate-spin" />
+                      <Loader2 className="size-3.5 animate-spin mr-1.5" />
                       Sending...
                     </>
                   ) : (
                     <>
-                      <Zap className="size-4" />
-                      Send Live Test Ping
+                      <Zap className="size-3.5 mr-1.5" />
+                      Send Test Ping
                     </>
                   )}
                 </Button>
@@ -1126,7 +1092,7 @@ export function WhatsAppConfig() {
 
               {testResult && (
                 <div
-                  className={`rounded-xl border p-3.5 text-xs space-y-1.5 transition ${
+                  className={`rounded-xl border p-3 text-xs space-y-1 transition ${
                     testResult.success
                       ? 'bg-emerald-500/[0.08] border-emerald-500/25 text-emerald-950 dark:text-emerald-200'
                       : 'bg-destructive/[0.08] border-destructive/25 text-destructive dark:text-red-200'
