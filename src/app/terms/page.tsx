@@ -167,6 +167,9 @@ export default function TermsOfServicePage() {
               <li>Attempt to decompile, reverse-engineer, or probe the vulnerability of our application and APIs.</li>
               <li>Bypass or circumvent rate limits, authentication barriers, or security policies.</li>
               <li>Impersonate any individual, brand, or entity without proper authorization.</li>
+              <li>
+                <strong className="text-foreground">Strict AI NCII Prohibition:</strong> In strict compliance with the Google APIs Terms of Service, you may not use the Service or connected Google APIs to generate, create, process, distribute, or facilitate AI-generated non-consensual intimate imagery (AI NCII), sexually explicit material, child exploitation material, or non-consensual deepfakes. Violations will result in immediate permanent account termination and referral to appropriate legal authorities.
+              </li>
             </ul>
           </section>
 

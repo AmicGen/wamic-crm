@@ -124,6 +124,7 @@ export default function PrivacyPolicyPage() {
               <li>We do <strong>not</strong> sell your Google user data to any third party.</li>
               <li>We do <strong>not</strong> use or transfer Google user data for serving targeted advertisements or building advertising profiles.</li>
               <li>We do <strong>not</strong> allow humans to read user data unless required by applicable law or with your explicit affirmative agreement.</li>
+              <li>We strictly comply with the <strong>Google APIs Terms of Service</strong> and ensure that our application and connected Google APIs are <strong>never</strong> used for AI-generated non-consensual intimate imagery (AI NCII), sexually explicit material, non-consensual media manipulation, harassment, or any harmful activities.</li>
             </ul>
           </section>
 
