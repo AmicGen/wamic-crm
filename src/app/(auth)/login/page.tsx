@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/card";
 import { UsersRound } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
+import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless it sits under a Suspense boundary. We split the form into
@@ -106,7 +107,7 @@ function LoginPageInner() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {linkErrorMessage && !error && (
               <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
                 {linkErrorMessage}
@@ -117,6 +118,24 @@ function LoginPageInner() {
                 {error}
               </div>
             )}
+
+            <GoogleSignInButton
+              inviteToken={inviteToken}
+              onError={setError}
+              disabled={loading}
+              label={t("continueWithGoogle")}
+            />
+
+            <div className="relative flex items-center justify-center">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative bg-card px-2 text-xs uppercase text-muted-foreground">
+                {t("orContinueWith")}
+              </div>
+            </div>
+
+            <form onSubmit={handleLogin} className="flex flex-col gap-4">
 
             <div className="flex flex-col gap-2">
               <Label htmlFor="email" className="text-muted-foreground">
@@ -163,6 +182,7 @@ function LoginPageInner() {
               {loading ? t('signingIn') : t('signIn')}
             </Button>
           </form>
+        </div>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t('noAccount')}{" "}

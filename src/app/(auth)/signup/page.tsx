@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/card";
 import { CheckCircle, UsersRound } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
+import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless wrapped in Suspense — same pattern as /login.
@@ -170,12 +171,30 @@ function SignupPageInner() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSignup} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {error && (
               <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
                 {error}
               </div>
             )}
+
+            <GoogleSignInButton
+              inviteToken={inviteToken}
+              onError={setError}
+              disabled={loading}
+              label={t("continueWithGoogle")}
+            />
+
+            <div className="relative flex items-center justify-center">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative bg-card px-2 text-xs uppercase text-muted-foreground">
+                {t("orContinueWith")}
+              </div>
+            </div>
+
+            <form onSubmit={handleSignup} className="flex flex-col gap-4">
 
             <div className="flex flex-col gap-2">
               <Label htmlFor="fullName" className="text-muted-foreground">
@@ -245,6 +264,7 @@ function SignupPageInner() {
               {loading ? t("creating") : t("submit")}
             </Button>
           </form>
+        </div>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t("haveAccount")}{" "}
