@@ -31,7 +31,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#07080a]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2">
-            <Logo size="md" priority />
+            <Logo size="md" forceMode="dark" priority />
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
@@ -42,7 +42,7 @@ export default function HomePage() {
               Product Tour
             </a>
             <a href="#compliance" className="hover:text-white transition-colors">
-              Security &amp; Compliance
+              Security
             </a>
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy
@@ -347,79 +347,118 @@ export default function HomePage() {
       {/* Section 02: PRODUCT TOUR */}
       <ProductTour />
 
-      {/* Safety & Google APIs Compliance Section (Maintains Google Verification) */}
-      <section id="compliance" className="border-b border-zinc-800/80 bg-[#08090c] py-16 px-6">
+      {/* Sleek, Non-cluttered, Ultra-Minimalist Security & Trust Bar */}
+      <section id="compliance" className="border-b border-zinc-800/80 bg-[#07080a] py-12 px-6">
         <div className="mx-auto max-w-5xl">
-          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/10 p-8 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
-                <ShieldCheck className="h-6 w-6" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-5 rounded-2xl border border-zinc-800/80 bg-zinc-900/25 px-6 py-5 backdrop-blur-sm">
+            <div className="flex items-center gap-3.5 text-left">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">
-                  Enterprise Security, Privacy &amp; Google API Safety
-                </h3>
-                <p className="text-xs text-emerald-400">
-                  Verified Compliance by AmicGen Inc.
-                </p>
+                <div className="text-sm font-semibold text-white">Enterprise Security &amp; AI Safety</div>
+                <div className="text-xs text-zinc-400">
+                  Google APIs verified · Zero AI NCII tolerance · Isolated multi-tenant databases
+                </div>
               </div>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 text-xs text-zinc-400 leading-relaxed">
-              <div className="space-y-2">
-                <div className="font-semibold text-zinc-200">Google APIs Terms of Service Compliance</div>
-                <p>
-                  Wamic CRM strictly complies with Google Developer Policies. Google APIs are used exclusively for secure identity authentication (Google Sign-In via OAuth 2.0). Wamic CRM does not use Google APIs or AI models for AI-generated non-consensual intimate imagery (AI NCII), sexually explicit material, harassment, or prohibited content.
-                </p>
-              </div>
-              <div className="space-y-2">
-                <div className="font-semibold text-zinc-200">Data Ownership &amp; Multi-Tenant Isolation</div>
-                <p>
-                  Every business account operates in its own isolated database workspace protected by Row Level Security (RLS). We never sell user data, train public AI models on private business messages, or serve third-party ads.
-                </p>
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Google Verified
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Meta Cloud API
+              </span>
             </div>
           </div>
+
+          <p className="mt-3 text-center text-[11px] text-zinc-600">
+            Wamic CRM by AmicGen Inc. strictly complies with Google APIs Terms of Service and Meta WhatsApp Business Policies.
+          </p>
         </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="border-b border-zinc-800/80 bg-zinc-950/60 py-20 px-6 text-center">
-        <div className="mx-auto max-w-3xl space-y-6">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
-            Run your WhatsApp business from one inbox today.
-          </h2>
-          <p className="text-zinc-400 text-base">
-            Start organizing your customer chats, automating replies, and closing deals.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link href="/signup">
-              <Button
-                size="lg"
-                className="gap-2 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 h-12 px-8 text-base shadow-xl shadow-emerald-500/20"
-              >
-                <span>Get started</span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800/80 h-12 px-8 text-base"
-              >
-                Sign in
-              </Button>
-            </Link>
+      {/* Ultra-Premium Hero CTA Card (Exact Reference Image 2 Style) */}
+      <section className="py-20 px-6 bg-[#07080a]">
+        <div className="mx-auto max-w-5xl">
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-800/80 bg-zinc-950/90 px-8 py-20 text-center shadow-2xl backdrop-blur-xl">
+            {/* Top Emerald Gradient Glow Line */}
+            <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-3/4 bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent" />
+            <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-28 w-96 bg-emerald-500/10 blur-3xl rounded-full" />
+
+            {/* Subtle Grid Pattern inside */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.035]"
+              style={{
+                backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
+                backgroundSize: "32px 32px",
+              }}
+            />
+
+            <div className="relative z-10 mx-auto max-w-3xl space-y-6">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1 text-xs font-mono font-medium text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>READY WHEN YOU ARE</span>
+              </div>
+
+              {/* Title */}
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl text-white font-sans leading-tight">
+                Ready to run your WhatsApp business from one inbox?
+              </h2>
+
+              {/* Subtitle */}
+              <p className="mx-auto max-w-2xl text-base text-zinc-400 sm:text-lg">
+                Scale customer conversations, automate support, and close deals faster. Powered by AmicGen.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <Link href="/signup">
+                  <Button
+                    size="lg"
+                    className="gap-2 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 h-12 px-8 text-base shadow-xl shadow-emerald-500/25 transition-all hover:scale-[1.02]"
+                  >
+                    <span>Get started free</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link href="/login">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-zinc-800 bg-zinc-900/80 text-zinc-200 hover:bg-zinc-800 hover:text-white h-12 px-8 text-base"
+                  >
+                    Sign in to account
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Micro Trust Proof */}
+              <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-500">
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-emerald-400" /> Official WhatsApp Cloud API
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-emerald-400" /> Instant Team Onboarding
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-emerald-400" /> Enterprise Google Sign-In
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto bg-[#050608] py-10 px-6">
+      <footer className="mt-auto border-t border-zinc-800/80 bg-[#050608] py-10 px-6">
         <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-zinc-500">
           <div className="flex flex-col items-center md:items-start gap-2">
-            <Logo size="sm" />
+            <Logo size="md" forceMode="dark" />
             <p>© {new Date().getFullYear()} AmicGen Inc. All rights reserved.</p>
             <p>
               Support: <a href="mailto:amicgen.com@gmail.com" className="text-zinc-400 hover:underline">amicgen.com@gmail.com</a>
