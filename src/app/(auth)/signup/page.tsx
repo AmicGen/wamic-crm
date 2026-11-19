@@ -281,9 +281,18 @@ function SignupPageInner() {
           </p>
         </CardContent>
       </Card>
-      <p className="mt-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} AmicGen Inc. All rights reserved.
-      </p>
+      <div className="mt-6 flex flex-col items-center gap-2 text-center text-xs text-muted-foreground">
+        <p>© {new Date().getFullYear()} AmicGen Inc. All rights reserved.</p>
+        <div className="flex items-center gap-3">
+          <Link href="/privacy" className="hover:text-foreground hover:underline">
+            Privacy Policy
+          </Link>
+          <span>•</span>
+          <Link href="/terms" className="hover:text-foreground hover:underline">
+            Terms of Service
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
