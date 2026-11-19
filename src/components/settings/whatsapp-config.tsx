@@ -668,7 +668,7 @@ export function WhatsAppConfig() {
         <div
           className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 transition-all shadow-xs ${
             connectionStatus === 'connected'
-              ? 'bg-emerald-500/[0.05] border-emerald-500/20 dark:bg-emerald-500/[0.08] dark:border-emerald-500/25'
+              ? 'bg-primary/[0.04] border-primary/25 hover:border-primary/40'
               : 'bg-card border-border'
           }`}
         >
@@ -677,7 +677,7 @@ export function WhatsAppConfig() {
               <div
                 className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ${
                   connectionStatus === 'connected'
-                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-emerald-500/20'
+                    ? 'bg-primary/10 text-primary ring-primary/25'
                     : 'bg-muted text-muted-foreground ring-border'
                 }`}
               >
@@ -699,10 +699,10 @@ export function WhatsAppConfig() {
                   </h3>
 
                   {connectionStatus === 'connected' ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-primary border border-primary/25">
                       <span className="relative flex size-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span>
-                        <span className="relative inline-flex size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+                        <span className="relative inline-flex size-1.5 rounded-full bg-primary"></span>
                       </span>
                       {isRegistered ? 'Live' : 'Verified'}
                     </span>
@@ -793,7 +793,7 @@ export function WhatsAppConfig() {
                 <span
                   className={`font-semibold text-[11px] px-2 py-0.5 rounded-md ${
                     registrationProbe.live
-                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20'
+                      ? 'bg-primary/10 text-primary border border-primary/20'
                       : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20'
                   }`}
                 >
@@ -804,7 +804,7 @@ export function WhatsAppConfig() {
                 {Object.entries(registrationProbe.checks).map(([k, v]) => (
                   <li key={k} className="flex items-center gap-1.5 font-mono">
                     {v === true ? (
-                      <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="size-3.5 text-primary shrink-0" />
                     ) : v === false ? (
                       <XCircle className="size-3.5 text-destructive shrink-0" />
                     ) : (
@@ -1094,13 +1094,13 @@ export function WhatsAppConfig() {
                 <div
                   className={`rounded-xl border p-3 text-xs space-y-1 transition ${
                     testResult.success
-                      ? 'bg-emerald-500/[0.08] border-emerald-500/25 text-emerald-950 dark:text-emerald-200'
+                      ? 'bg-primary/[0.08] border-primary/25 text-foreground'
                       : 'bg-destructive/[0.08] border-destructive/25 text-destructive dark:text-red-200'
                   }`}
                 >
                   <div className="flex items-start gap-2 font-semibold">
                     {testResult.success ? (
-                      <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="size-4 text-primary mt-0.5 shrink-0" />
                     ) : (
                       <XCircle className="size-4 text-destructive mt-0.5 shrink-0" />
                     )}
