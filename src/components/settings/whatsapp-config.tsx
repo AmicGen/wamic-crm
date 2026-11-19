@@ -13,10 +13,6 @@ import {
   Zap,
   AlertTriangle,
   RotateCcw,
-  ShieldCheck,
-  CreditCard,
-  Smartphone,
-  Lock,
   Send,
   Sparkles,
   RefreshCw,
@@ -617,65 +613,23 @@ export function WhatsAppConfig() {
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
       {/* Main config form */}
       <div className="space-y-6">
-        {/* BYOW (Bring Your Own WhatsApp) Model Banner — Minimalist & Premium */}
-        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-r from-primary/[0.05] via-card to-card p-4 sm:p-5 shadow-xs transition-all hover:border-primary/30">
-          <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
-                <ShieldCheck className="size-4.5" />
-              </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-semibold tracking-tight text-foreground">
-                    Bring Your Own WhatsApp (BYOW)
-                  </h3>
-                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
-                    Zero Markup
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Connect direct to Meta Cloud API. You own your phone number and pay conversation fees straight to Meta.
-                </p>
-              </div>
-            </div>
-
-            {/* Clean, horizontal, non-cluttered trust indicators */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground pt-1 lg:pt-0 lg:shrink-0">
-              <span className="inline-flex items-center gap-1.5">
-                <CreditCard className="size-3.5 text-primary shrink-0" />
-                <span>Direct Meta Billing</span>
-              </span>
-              <span className="hidden text-border/80 sm:inline">•</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Smartphone className="size-3.5 text-primary shrink-0" />
-                <span>100% Brand Ownership</span>
-              </span>
-              <span className="hidden text-border/80 sm:inline">•</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Lock className="size-3.5 text-primary shrink-0" />
-                <span>AES-256 Storage</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
         {/* Corrupted-token reset banner */}
         {showResetBanner && (
-          <Alert className="bg-amber-950/40 border-amber-600/40">
+          <Alert className="bg-amber-500/[0.08] border-amber-500/30 text-amber-950 dark:text-amber-100">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="size-5 text-amber-400 mt-0.5 shrink-0" />
+              <AlertTriangle className="size-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
               <div className="flex-1">
-                <AlertTitle className="text-amber-200 mb-1">
+                <AlertTitle className="text-amber-900 dark:text-amber-200 font-semibold mb-1">
                   {t('tokenCorrupted')}
                 </AlertTitle>
-                <AlertDescription className="text-amber-100/80 text-sm">
+                <AlertDescription className="text-amber-800/90 dark:text-amber-100/80 text-sm">
                   {statusMessage}
                 </AlertDescription>
                 <Button
                   onClick={handleReset}
                   disabled={resetting}
                   size="sm"
-                  className="mt-3 bg-amber-600 hover:bg-amber-700 text-white"
+                  className="mt-3 bg-amber-600 hover:bg-amber-700 text-white font-medium"
                 >
                   {resetting ? (
                     <>
@@ -696,12 +650,12 @@ export function WhatsAppConfig() {
 
         {/* Last save failed — why, which field, and what to quote to Meta */}
         {saveFailure && (
-          <Alert className="bg-red-950/30 border-red-700/50">
+          <Alert className="bg-destructive/[0.08] border-destructive/30 text-destructive dark:text-red-300">
             <div className="flex items-start gap-3">
-              <XCircle className="size-5 text-red-400 mt-0.5 shrink-0" />
+              <XCircle className="size-5 text-destructive mt-0.5 shrink-0" />
               <div className="flex-1 min-w-0">
-                <AlertTitle className="text-red-200 mb-1">{t('lastSaveFailed')}</AlertTitle>
-                <AlertDescription className="text-red-100/80 text-sm">
+                <AlertTitle className="text-destructive font-semibold mb-1">{t('lastSaveFailed')}</AlertTitle>
+                <AlertDescription className="text-destructive/90 text-sm">
                   {saveFailure.message}
                 </AlertDescription>
                 {saveFailure.meta && renderMetaDetails(saveFailure.meta)}
@@ -710,145 +664,166 @@ export function WhatsAppConfig() {
           </Alert>
         )}
 
-        {/* Connection Status */}
-        <Alert className="bg-card border-border">
-          <div className="flex items-center gap-2">
-            {connectionStatus === 'connected' ? (
-              <CheckCircle2 className="size-4 text-primary" />
-            ) : (
-              <XCircle className="size-4 text-red-500" />
-            )}
-            <AlertTitle className="text-foreground mb-0">
-              {connectionStatus === 'connected' ? t('credentialsValid') : t('notConnected')}
-            </AlertTitle>
-          </div>
-          <AlertDescription className="text-muted-foreground">
-            {connectionStatus === 'connected'
-              ? t('connectedDesc')
-              : statusMessage ||
-                t('notConnectedDesc')}
-          </AlertDescription>
-          {connectionStatus === 'connected' && wabaSubscription?.checked && (
-            <p
-              className={
-                'mt-1 text-xs ' +
-                (wabaSubscription.subscribed === false
-                  ? 'text-amber-300'
-                  : 'text-muted-foreground')
-              }
-            >
-              {wabaSubscription.subscribed === false
-                ? t('wabaNotSubscribed')
-                : wabaSubscription.subscribed === true
-                  ? t('wabaSubscribed')
-                  : wabaSubscription.error}
-            </p>
-          )}
-          {connectionStatus !== 'connected' && statusMeta && renderMetaDetails(statusMeta)}
-        </Alert>
-
-        {/* Registration Status — the "is it actually live?" check.
-            Credentials being valid is necessary but not sufficient;
-            without a successful /register call the number won't
-            receive inbound events. Surface this dimension separately
-            so users don't trust a misleading green banner. */}
-        {config && (
-          <Alert
-            className={
-              isRegistered
-                ? 'bg-emerald-950/30 border-emerald-700/50'
-                : 'bg-amber-950/30 border-amber-700/50'
-            }
-          >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2">
-                {isRegistered ? (
-                  <CheckCircle2 className="size-4 text-emerald-400" />
-                ) : (
-                  <AlertTriangle className="size-4 text-amber-400" />
-                )}
-                <AlertTitle
-                  className={
-                    'mb-0 ' + (isRegistered ? 'text-emerald-200' : 'text-amber-200')
-                  }
-                >
-                  {isRegistered
-                    ? t('registered')
-                    : t('notRegistered')}
-                </AlertTitle>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleVerifyRegistration}
-                disabled={verifyingRegistration}
-                className="border-border bg-transparent text-foreground hover:bg-muted h-7"
+        {/* Unified WhatsApp Connection Status Card — Minimalist, Clean & Premium */}
+        <div
+          className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 transition-all shadow-xs ${
+            connectionStatus === 'connected'
+              ? 'bg-emerald-500/[0.05] border-emerald-500/20 dark:bg-emerald-500/[0.08] dark:border-emerald-500/25'
+              : 'bg-card border-border'
+          }`}
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div
+                className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ${
+                  connectionStatus === 'connected'
+                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-emerald-500/20'
+                    : 'bg-muted text-muted-foreground ring-border'
+                }`}
               >
-                {verifyingRegistration ? (
-                  <Loader2 className="size-3.5 animate-spin" />
+                {connectionStatus === 'connected' ? (
+                  <CheckCircle2 className="size-5" />
                 ) : (
-                  <Zap className="size-3.5" />
+                  <XCircle className="size-5" />
                 )}
-                {t('verifyWithMeta')}
-              </Button>
-            </div>
-            <AlertDescription className="text-muted-foreground mt-2 text-xs leading-relaxed">
-              {isRegistered ? (
-                <span
-                  dangerouslySetInnerHTML={{
-                    __html: t('subscribedSince', {
-                      date: config.registered_at
-                        ? new Date(config.registered_at).toLocaleString()
-                        : t('unknownDate'),
-                    }),
-                  }}
-                />
-              ) : lastRegistrationError ? (
-                <>
-                  {t('lastAttemptFailed')}
-                  <span className="text-red-300">
-                    &quot;{lastRegistrationError}&quot;
-                  </span>
-                  . {t('retryHint')}
-                </>
-              ) : (
-                <>{t('noRegistrationHint')}</>
-              )}
-            </AlertDescription>
+              </div>
 
-            {registrationProbe && (
-              <div className="mt-3 rounded border border-border bg-card/60 px-3 py-2 space-y-1.5 text-[11px]">
-                <p className="font-medium text-foreground">
-                  {t('diagnosticLastRun')}
-                  <span className={registrationProbe.live ? 'text-emerald-400' : 'text-amber-400'}>
-                    {registrationProbe.live ? t('live') : t('notLive')}
-                  </span>
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-sm font-semibold tracking-tight text-foreground">
+                    {connectionStatus === 'connected'
+                      ? isRegistered
+                        ? 'WhatsApp Connected & Active'
+                        : t('credentialsValid')
+                      : t('notConnected')}
+                  </h3>
+
+                  {connectionStatus === 'connected' ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                      <span className="relative flex size-1.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span>
+                        <span className="relative inline-flex size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+                      </span>
+                      {isRegistered ? 'Live' : 'Verified'}
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground border border-border">
+                      Offline
+                    </span>
+                  )}
+
+                  {config?.phone_number_id && (
+                    <span className="font-mono text-[11px] text-muted-foreground bg-muted/70 px-2 py-0.5 rounded-md border border-border/70">
+                      ID: {config.phone_number_id}
+                    </span>
+                  )}
+                </div>
+
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {connectionStatus === 'connected'
+                    ? isRegistered
+                      ? config?.registered_at
+                        ? `Subscribed since ${new Date(config.registered_at).toLocaleString()}. Inbound messages are routing directly to your inbox.`
+                        : 'Subscribed to Meta webhooks. Inbound messages are routing directly to your inbox.'
+                      : t('connectedDesc')
+                    : statusMessage || t('notConnectedDesc')}
                 </p>
-                <ul className="space-y-0.5 text-muted-foreground">
-                  {Object.entries(registrationProbe.checks).map(([k, v]) => (
-                    <li key={k} className="flex items-center gap-1.5">
-                      {v === true ? (
-                        <CheckCircle2 className="size-3 text-emerald-400 shrink-0" />
-                      ) : v === false ? (
-                        <XCircle className="size-3 text-red-400 shrink-0" />
-                      ) : (
-                        <span className="size-3 rounded-full border border-border shrink-0" />
-                      )}
-                      <code className="text-muted-foreground">{k}</code>
-                    </li>
+
+                {connectionStatus === 'connected' && wabaSubscription?.checked && (
+                  <p
+                    className={`text-xs font-medium ${
+                      wabaSubscription.subscribed === false
+                        ? 'text-amber-600 dark:text-amber-400'
+                        : 'text-muted-foreground'
+                    }`}
+                  >
+                    {wabaSubscription.subscribed === false
+                      ? t('wabaNotSubscribed')
+                      : wabaSubscription.subscribed === true
+                        ? t('wabaSubscribed')
+                        : wabaSubscription.error}
+                  </p>
+                )}
+                {connectionStatus !== 'connected' && statusMeta && renderMetaDetails(statusMeta)}
+              </div>
+            </div>
+
+            {/* Quick Action Buttons */}
+            {config && (
+              <div className="flex items-center gap-2 shrink-0 pt-1 sm:pt-0">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleVerifyRegistration}
+                  disabled={verifyingRegistration}
+                  className="h-8 gap-1.5 text-xs border-border bg-background/80 hover:bg-muted text-foreground"
+                  title="Verify webhook routing with Meta"
+                >
+                  {verifyingRegistration ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Zap className="size-3.5 text-primary" />
+                  )}
+                  <span>{t('verifyWithMeta')}</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleTestConnection}
+                  disabled={testing}
+                  className="h-8 gap-1.5 text-xs border-border bg-background/80 hover:bg-muted text-foreground"
+                  title="Ping Meta Cloud API to check credentials health"
+                >
+                  {testing ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <RefreshCw className="size-3.5 text-primary" />
+                  )}
+                  <span>{t('testConnection')}</span>
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {/* Diagnostic Probe Results (shown only after clicking Verify with Meta) */}
+          {registrationProbe && (
+            <div className="mt-4 rounded-xl border border-border/80 bg-background/80 p-3.5 space-y-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-foreground">{t('diagnosticLastRun')}</span>
+                <span
+                  className={`font-semibold text-[11px] px-2 py-0.5 rounded-md ${
+                    registrationProbe.live
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20'
+                      : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20'
+                  }`}
+                >
+                  {registrationProbe.live ? t('live') : t('notLive')}
+                </span>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-muted-foreground text-[11px]">
+                {Object.entries(registrationProbe.checks).map(([k, v]) => (
+                  <li key={k} className="flex items-center gap-1.5 font-mono">
+                    {v === true ? (
+                      <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    ) : v === false ? (
+                      <XCircle className="size-3.5 text-destructive shrink-0" />
+                    ) : (
+                      <span className="size-3.5 rounded-full border border-border shrink-0" />
+                    )}
+                    <span>{k}</span>
+                  </li>
+                ))}
+              </ul>
+              {(registrationProbe.errors ?? []).length > 0 && (
+                <ul className="pt-1.5 space-y-1 text-destructive text-[11px]">
+                  {registrationProbe.errors?.map((e, i) => (
+                    <li key={i}>• {e}</li>
                   ))}
                 </ul>
-                {(registrationProbe.errors ?? []).length > 0 && (
-                  <ul className="pt-1 space-y-0.5 text-red-300">
-                    {registrationProbe.errors?.map((e, i) => (
-                      <li key={i}>• {e}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-          </Alert>
-        )}
+              )}
+            </div>
+          )}
+        </div>
 
         {/* API Credentials */}
         <Card>
@@ -919,7 +894,7 @@ export function WhatsAppConfig() {
                 <button
                   type="button"
                   onClick={handleGenerateVerifyToken}
-                  className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition"
+                  className="text-xs font-medium text-primary hover:text-primary/80 flex items-center gap-1.5 transition"
                 >
                   <Sparkles className="size-3" />
                   Auto-Generate Token
@@ -997,7 +972,7 @@ export function WhatsAppConfig() {
 
             <div className="rounded-xl border border-border bg-muted/40 p-3.5 space-y-2 text-xs">
               <p className="font-semibold text-foreground flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-emerald-400" />
+                <CheckCircle2 className="size-3.5 text-primary" />
                 Meta Webhook Subscription Fields (Required):
               </p>
               <div className="flex flex-wrap gap-2 pt-0.5">
@@ -1009,7 +984,7 @@ export function WhatsAppConfig() {
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground">
-                In Meta Developer Dashboard: Go to <strong>WhatsApp &gt; Configuration &gt; Webhook &gt; Manage</strong> and click <strong>Subscribe</strong> for <code className="text-emerald-400">messages</code>.
+                In Meta Developer Dashboard: Go to <strong>WhatsApp &gt; Configuration &gt; Webhook &gt; Manage</strong> and click <strong>Subscribe</strong> for <code className="text-primary font-semibold">messages</code>.
               </p>
             </div>
           </CardContent>
@@ -1091,7 +1066,7 @@ export function WhatsAppConfig() {
               variant="outline"
               onClick={handleReset}
               disabled={resetting}
-              className="border-red-900 text-red-400 hover:text-red-300 hover:bg-red-950/40"
+              className="border-destructive/30 text-destructive hover:bg-destructive/10 dark:border-destructive/40 dark:text-red-400"
             >
               {resetting ? (
                 <>
@@ -1153,20 +1128,20 @@ export function WhatsAppConfig() {
                 <div
                   className={`rounded-xl border p-3.5 text-xs space-y-1.5 transition ${
                     testResult.success
-                      ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
-                      : 'bg-red-950/40 border-red-500/40 text-red-200'
+                      ? 'bg-emerald-500/[0.08] border-emerald-500/25 text-emerald-950 dark:text-emerald-200'
+                      : 'bg-destructive/[0.08] border-destructive/25 text-destructive dark:text-red-200'
                   }`}
                 >
                   <div className="flex items-start gap-2 font-semibold">
                     {testResult.success ? (
-                      <CheckCircle2 className="size-4 text-emerald-400 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
                     ) : (
-                      <XCircle className="size-4 text-red-400 mt-0.5 shrink-0" />
+                      <XCircle className="size-4 text-destructive mt-0.5 shrink-0" />
                     )}
                     <span>{testResult.success ? testResult.message : testResult.error}</span>
                   </div>
                   {testResult.details && (
-                    <p className="text-[11px] text-amber-200/90 pl-6 leading-relaxed">
+                    <p className="text-[11px] text-muted-foreground pl-6 leading-relaxed">
                       💡 <strong>Note:</strong> {testResult.details}
                     </p>
                   )}
