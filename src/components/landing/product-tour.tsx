@@ -116,7 +116,11 @@ export function ProductTour() {
 
               <div className="lg:col-span-7">
                 {/* Mockup Window */}
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl">
+                <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl">
+                  {/* Top Emerald Glow Line on Window */}
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-3/4 bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-14 w-60 bg-emerald-500/10 blur-xl rounded-full" />
+
                   {/* Window Bar */}
                   <div className="flex items-center gap-2 border-b border-zinc-800/80 bg-zinc-900/60 px-4 py-3 text-xs text-zinc-400">
                     <div className="flex gap-1.5">
@@ -249,7 +253,11 @@ export function ProductTour() {
 
               <div className="lg:col-span-7">
                 {/* Mockup Window */}
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl p-6">
+                <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl p-6">
+                  {/* Top Emerald Glow Line on Window */}
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-3/4 bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-14 w-60 bg-emerald-500/10 blur-xl rounded-full" />
+
                   {/* Window Bar */}
                   <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-4 text-xs text-zinc-400 mb-6">
                     <div className="flex gap-1.5">
@@ -357,7 +365,11 @@ export function ProductTour() {
 
               <div className="lg:col-span-7">
                 {/* Mockup Window */}
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl p-6">
+                <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl p-6">
+                  {/* Top Emerald Glow Line on Window */}
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-3/4 bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-14 w-60 bg-emerald-500/10 blur-xl rounded-full" />
+
                   {/* Window Bar */}
                   <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-4 text-xs text-zinc-400 mb-6">
                     <div className="flex gap-1.5">
@@ -465,7 +477,11 @@ export function ProductTour() {
 
               <div className="lg:col-span-7">
                 {/* Mockup Window */}
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl p-6">
+                <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl p-6">
+                  {/* Top Emerald Glow Line on Window */}
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-3/4 bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-14 w-60 bg-emerald-500/10 blur-xl rounded-full" />
+
                   {/* Window Bar */}
                   <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-4 text-xs text-zinc-400 mb-6">
                     <div className="flex gap-1.5">

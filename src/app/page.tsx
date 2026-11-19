@@ -77,8 +77,18 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-zinc-800/80 pt-20 pb-16 px-6 sm:pt-28 sm:pb-24">
-        {/* Subtle background glow */}
-        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[350px] w-[650px] bg-emerald-500/10 blur-[130px] rounded-full" />
+        {/* Top Emerald Gradient Line (Lakeer) under Navbar */}
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-3/4 max-w-4xl bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-32 w-[600px] bg-emerald-500/10 blur-3xl rounded-full" />
+
+        {/* Subtle Grid Pattern across Hero with radial fade */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.035] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+          style={{
+            backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
+            backgroundSize: "32px 32px",
+          }}
+        />
 
         <div className="relative mx-auto max-w-4xl text-center space-y-6">
           {/* Badge */}
@@ -124,7 +134,11 @@ export default function HomePage() {
 
           {/* Hero Mockup Preview */}
           <div className="mx-auto max-w-3xl pt-12">
-            <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl text-left">
+            <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl text-left">
+              {/* Top Emerald Glow Line on Window */}
+              <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-2/3 bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent" />
+              <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-14 w-60 bg-emerald-500/10 blur-xl rounded-full" />
+
               {/* Window Bar */}
               <div className="flex items-center gap-2 border-b border-zinc-800/80 bg-zinc-900/60 px-4 py-3 text-xs text-zinc-400">
                 <div className="flex gap-1.5">
