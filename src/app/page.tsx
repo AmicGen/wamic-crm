@@ -2,24 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
+import { ProductTour } from "@/components/landing/product-tour";
 import {
-  MessageSquare,
-  Bot,
-  Zap,
-  ShieldCheck,
-  Users,
-  BarChart3,
   ArrowRight,
-  CheckCircle2,
+  Check,
+  CircleDollarSign,
+  Headphones,
+  Megaphone,
+  ShieldCheck,
+  Send,
   Lock,
-  Globe,
-  Radio,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Wamic — AI WhatsApp CRM by AmicGen",
+  title: "Wamic — Run your WhatsApp business from one inbox",
   description:
-    "Enterprise AI WhatsApp CRM by AmicGen Inc. Unified shared team inbox, official Meta WhatsApp Cloud API integration, broadcast campaigns, and automated sales pipelines.",
+    "A shared inbox, contacts, pipelines, broadcasts and automations for WhatsApp by AmicGen Inc. Official Meta WhatsApp Business API integration.",
   robots: {
     index: true,
     follow: true,
@@ -28,39 +26,49 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[#07080a] text-zinc-100 flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#07080a]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2">
             <Logo size="md" priority />
           </Link>
-          <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
-            <a href="#features" className="hover:text-foreground transition-colors">
-              Features
+
+          <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+            <a href="#replace" className="hover:text-white transition-colors">
+              Solutions
             </a>
-            <a href="#purpose" className="hover:text-foreground transition-colors">
-              Application Purpose
+            <a href="#product-tour" className="hover:text-white transition-colors">
+              Product Tour
             </a>
-            <a href="#compliance" className="hover:text-foreground transition-colors">
-              Google &amp; Safety Compliance
+            <a href="#compliance" className="hover:text-white transition-colors">
+              Security &amp; Compliance
             </a>
-            <Link href="/privacy" className="hover:text-foreground transition-colors">
-              Privacy Policy
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy
             </Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">
-              Terms of Service
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms
             </Link>
           </nav>
+
           <div className="flex items-center gap-3">
             <Link href="/login">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+              >
                 Sign in
               </Button>
             </Link>
             <Link href="/signup">
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Get Started
+              <Button
+                size="sm"
+                className="gap-1.5 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20"
+              >
+                <span>Get started</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
           </div>
@@ -68,274 +76,371 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-muted/20 via-background to-background py-20 px-6 sm:py-28">
-        <div className="mx-auto max-w-4xl text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Official Meta WhatsApp Cloud API &amp; Google Partner Ready</span>
+      <section className="relative overflow-hidden border-b border-zinc-800/80 pt-20 pb-16 px-6 sm:pt-28 sm:pb-24">
+        {/* Subtle background glow */}
+        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[350px] w-[650px] bg-emerald-500/10 blur-[130px] rounded-full" />
+
+        <div className="relative mx-auto max-w-4xl text-center space-y-6">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-950/40 px-3.5 py-1 text-xs font-mono font-medium text-emerald-400 shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span>Official Meta WhatsApp Business Cloud API</span>
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl text-foreground">
-            Scale Customer Conversations on WhatsApp with{" "}
-            <span className="text-primary">Wamic CRM</span>
+          {/* Main Hero Headline */}
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl text-white font-sans leading-[1.15]">
+            Run your WhatsApp business from one inbox.
           </h1>
 
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed">
-            Wamic CRM by <strong>AmicGen Inc.</strong> is a high-performance Customer Relationship Management platform designed for modern businesses to manage customer support, automated marketing, and sales pipelines on WhatsApp.
+          {/* Subtitle */}
+          <p className="mx-auto max-w-2xl text-lg text-zinc-400 sm:text-xl leading-relaxed">
+            A shared inbox, contacts, pipelines, broadcasts and automations for WhatsApp. Built by <strong>AmicGen Inc.</strong> for high-performance sales, support, and marketing teams.
           </p>
 
+          {/* CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link href="/signup">
-              <Button size="lg" className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 text-base">
-                <span>Start Free Trial</span>
+              <Button
+                size="lg"
+                className="gap-2 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 h-12 px-8 text-base shadow-xl shadow-emerald-500/20 transition-all hover:scale-[1.02]"
+              >
+                <span>Get started</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/login">
-              <Button size="lg" variant="outline" className="border-border text-foreground hover:bg-muted h-12 px-8 text-base">
-                Sign in to Account
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800/80 hover:text-white h-12 px-8 text-base"
+              >
+                Sign in to account
               </Button>
             </Link>
           </div>
 
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>Official WhatsApp Business API</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>Multi-Agent Shared Inbox</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>Enterprise Google OAuth 2.0 Security</span>
+          {/* Hero Mockup Preview */}
+          <div className="mx-auto max-w-3xl pt-12">
+            <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121316] shadow-2xl text-left">
+              {/* Window Bar */}
+              <div className="flex items-center gap-2 border-b border-zinc-800/80 bg-zinc-900/60 px-4 py-3 text-xs text-zinc-400">
+                <div className="flex gap-1.5">
+                  <div className="h-3 w-3 rounded-full bg-red-500/80" />
+                  <div className="h-3 w-3 rounded-full bg-amber-500/80" />
+                  <div className="h-3 w-3 rounded-full bg-emerald-500/80" />
+                </div>
+                <span className="ml-2 font-mono text-zinc-500">Inbox · wacrm</span>
+              </div>
+
+              {/* Chat Window Frame */}
+              <div className="grid grid-cols-12 min-h-[300px]">
+                {/* Contact List */}
+                <div className="col-span-5 border-r border-zinc-800/80 bg-zinc-950/40 p-3 space-y-2">
+                  <div className="rounded border border-zinc-800 bg-zinc-900/60 px-2.5 py-1.5 text-xs text-zinc-500">
+                    Search conversations...
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="rounded-lg border-l-2 border-emerald-500 bg-zinc-800/40 p-2.5 text-xs">
+                      <div className="flex items-center justify-between font-medium text-white">
+                        <span>Aisha</span>
+                        <span className="text-[10px] text-zinc-400">09:41</span>
+                      </div>
+                      <p className="mt-1 truncate text-zinc-400">Thanks! Received it.</p>
+                    </div>
+
+                    <div className="rounded-lg p-2.5 text-xs text-zinc-400">
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span className="flex items-center gap-1.5">
+                          <span>Diego</span>
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        </span>
+                        <span className="text-[10px] text-zinc-500">09:38</span>
+                      </div>
+                      <p className="mt-1 truncate text-zinc-500">Do you ship to Brazil?</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Active Chat */}
+                <div className="col-span-7 flex flex-col justify-between p-4 bg-zinc-950/20">
+                  <div>
+                    <div className="flex items-center justify-between border-b border-zinc-800/60 pb-3">
+                      <div className="flex items-center gap-2">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-800 text-xs font-semibold text-zinc-300">
+                          A
+                        </div>
+                        <div>
+                          <div className="text-xs font-semibold text-white">Aisha</div>
+                          <div className="text-[10px] text-zinc-500">+44 7700 900123</div>
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400 border border-emerald-500/20">
+                        ● Open
+                      </span>
+                    </div>
+
+                    <div className="space-y-3 pt-4 text-xs">
+                      <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-zinc-800/80 p-2.5 text-zinc-200">
+                        Hi! Is the kit available in large?
+                      </div>
+                      <div className="ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-emerald-600/25 border border-emerald-500/30 p-2.5 text-emerald-100">
+                        Yes — shipping today 📦
+                      </div>
+                      <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-zinc-800/80 p-2.5 text-zinc-200">
+                        Thanks! Received it.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2">
+                    <span className="text-xs text-zinc-500 flex-1">Type a message...</span>
+                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500 text-zinc-950">
+                      <Send className="h-3.5 w-3.5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Dedicated Section: Application Purpose (Required by Google APIs Terms of Service) */}
-      <section id="purpose" className="border-b border-border bg-card/40 py-16 px-6">
-        <div className="mx-auto max-w-5xl space-y-8">
-          <div className="text-center space-y-3">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Application Purpose &amp; Intended Use
+      {/* Section 01: WHAT YOU REPLACE */}
+      <section id="replace" className="border-b border-zinc-800/80 bg-[#0a0b0e] py-20 px-6">
+        <div className="mx-auto max-w-6xl space-y-12">
+          {/* Section Header */}
+          <div className="space-y-3">
+            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-emerald-400">
+              01 —— What You Replace
+            </p>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+              One place for every WhatsApp conversation
             </h2>
-            <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-              A transparent overview of what Wamic CRM is built for, how it serves enterprise organizations, and the technologies it integrates with.
+            <p className="text-zinc-400 text-base">
+              Stop stitching an inbox, a spreadsheet and a broadcast tool together.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <MessageSquare className="h-5 w-5" />
+          {/* 3 Replacement Columns */}
+          <div className="grid gap-6 md:grid-cols-3">
+            {/* Column 1: Sales */}
+            <div className="flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-7 hover:border-zinc-700/80 transition-colors">
+              <div className="space-y-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-800/80 text-zinc-300">
+                  <CircleDollarSign className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Sales</h3>
+                  <p className="text-sm text-zinc-400">Turn chats into deals.</p>
+                </div>
+
+                <ul className="space-y-3 text-sm text-zinc-300 pt-2">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>Pipelines with your own stages and drag-and-drop</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>Every deal one click from its WhatsApp thread</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>A contact hub with tags, custom fields and CSV import</span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="text-lg font-semibold text-foreground">
-                B2B Customer Support &amp; Messaging
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Wamic CRM connects directly with the Meta WhatsApp Cloud API so verified businesses can respond to inbound customer questions, assign chats to human support agents, and automate operational alerts (order confirmations, delivery updates, and appointment reminders).
-              </p>
+
+              <div className="pt-6">
+                <a
+                  href="#product-tour"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white"
+                >
+                  <span>See it in the tour</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <BarChart3 className="h-5 w-5" />
+            {/* Column 2: Support */}
+            <div className="flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-7 hover:border-zinc-700/80 transition-colors">
+              <div className="space-y-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-800/80 text-zinc-300">
+                  <Headphones className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Support</h3>
+                  <p className="text-sm text-zinc-400">Answer as a team.</p>
+                </div>
+
+                <ul className="space-y-3 text-sm text-zinc-300 pt-2">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>One shared inbox with assignment and internal notes</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>Unread indicators so nothing slips</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>AI-drafted replies with your own OpenAI or Anthropic key</span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="text-lg font-semibold text-foreground">
-                Sales Pipeline &amp; CRM Contact Management
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Organizations maintain customer records, tag contacts by lifecycle stages, track deals across Kanban pipelines, and monitor team response performance in a unified, multi-tenant workspace with strict data isolation.
-              </p>
+
+              <div className="pt-6">
+                <a
+                  href="#product-tour"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white"
+                >
+                  <span>See it in the tour</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Zap className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground">
-                Interactive Automation &amp; Flows
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Visual drag-and-drop conversational builders allow companies to configure keyword routing, automatic welcome replies, out-of-office notices, and interactive button menus in strict compliance with WhatsApp commerce rules.
-              </p>
-            </div>
+            {/* Column 3: Marketing */}
+            <div className="flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-7 hover:border-zinc-700/80 transition-colors">
+              <div className="space-y-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-800/80 text-zinc-300">
+                  <Megaphone className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Marketing</h3>
+                  <p className="text-sm text-zinc-400">Reach the right people.</p>
+                </div>
 
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Lock className="h-5 w-5" />
+                <ul className="space-y-3 text-sm text-zinc-300 pt-2">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>Broadcasts with Meta-approved templates</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>Delivery, read and reply tracking</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-500">—</span>
+                    <span>No-code automations that welcome, chase and route</span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="text-lg font-semibold text-foreground">
-                Google Authentication &amp; Identity Verification
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                We integrate Google Sign-In via OAuth 2.0 strictly for user authentication. This provides account owners and team members with seamless, passwordless login to their Wamic CRM dashboards without accessing sensitive Google services.
-              </p>
+
+              <div className="pt-6">
+                <a
+                  href="#product-tour"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white"
+                >
+                  <span>See it in the tour</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Crucial Section: Google APIs Terms of Service & AI NCII Compliance Notice */}
-      <section id="compliance" className="border-b border-border bg-muted/30 py-16 px-6">
-        <div className="mx-auto max-w-4xl space-y-6">
-          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-8 space-y-6">
+      {/* Section 02: PRODUCT TOUR */}
+      <ProductTour />
+
+      {/* Safety & Google APIs Compliance Section (Maintains Google Verification) */}
+      <section id="compliance" className="border-b border-zinc-800/80 bg-[#08090c] py-16 px-6">
+        <div className="mx-auto max-w-5xl">
+          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/10 p-8 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-foreground">
-                  Google APIs Terms of Service &amp; AI Safety Compliance
+                <h3 className="text-lg font-bold text-white">
+                  Enterprise Security, Privacy &amp; Google API Safety
                 </h3>
-                <p className="text-xs text-primary font-medium">
-                  Official Statement of Compliance by AmicGen Inc.
+                <p className="text-xs text-emerald-400">
+                  Verified Compliance by AmicGen Inc.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
-              <p className="text-foreground font-medium">
-                Wamic CRM strictly complies with the <strong>Google APIs Terms of Service</strong> and <strong>Google API Services User Data Policy</strong>.
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  <strong className="text-foreground">Strict Prohibition of AI NCII:</strong> In compliance with Google safety requirements, Wamic CRM does <strong>NOT</strong> generate, process, host, facilitate, or distribute AI-generated non-consensual intimate imagery (AI NCII), sexually explicit material, child sexual abuse material (CSAM), or non-consensual personal media.
-                </li>
-                <li>
-                  <strong className="text-foreground">Limited Google API Scope:</strong> Google APIs are utilized exclusively for identity authentication (<code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">openid</code>, <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">email</code>, <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">profile</code>). Wamic CRM never requests access to Google Drive, Gmail content, Google Photos, or user files.
-                </li>
-                <li>
-                  <strong className="text-foreground">No Advertising or Data Selling:</strong> We do not sell user data to data brokers or third parties, nor do we use Google user data to serve targeted advertisements.
-                </li>
-                <li>
-                  <strong className="text-foreground">Enterprise Security:</strong> All user sessions, tokens, and communications are encrypted in transit via TLS 1.3 and at rest with multi-tenant database Row Level Security.
-                </li>
-              </ul>
+            <div className="grid gap-6 md:grid-cols-2 text-xs text-zinc-400 leading-relaxed">
+              <div className="space-y-2">
+                <div className="font-semibold text-zinc-200">Google APIs Terms of Service Compliance</div>
+                <p>
+                  Wamic CRM strictly complies with Google Developer Policies. Google APIs are used exclusively for secure identity authentication (Google Sign-In via OAuth 2.0). Wamic CRM does not use Google APIs or AI models for AI-generated non-consensual intimate imagery (AI NCII), sexually explicit material, harassment, or prohibited content.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <div className="font-semibold text-zinc-200">Data Ownership &amp; Multi-Tenant Isolation</div>
+                <p>
+                  Every business account operates in its own isolated database workspace protected by Row Level Security (RLS). We never sell user data, train public AI models on private business messages, or serve third-party ads.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Key Features Overview */}
-      <section id="features" className="py-16 px-6">
-        <div className="mx-auto max-w-5xl space-y-12">
-          <div className="text-center space-y-3">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Built for Modern Customer Operations
-            </h2>
-            <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-              Everything your team needs to provide fast, reliable, and compliant customer service on WhatsApp.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <Users className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-foreground">Shared Team Inbox</h3>
-              <p className="text-xs text-muted-foreground">
-                Multiple agents can respond to WhatsApp chats from a single business number with collision detection and agent assignment.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <Radio className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-foreground">Verified Broadcasts</h3>
-              <p className="text-xs text-muted-foreground">
-                Send pre-approved WhatsApp template notifications to segmented customer lists with real-time delivery tracking.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <Bot className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-foreground">AI Customer Support</h3>
-              <p className="text-xs text-muted-foreground">
-                Intelligent conversational assistant that answers customer FAQs 24/7 based on your approved business knowledge base.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <BarChart3 className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-foreground">Visual Pipelines</h3>
-              <p className="text-xs text-muted-foreground">
-                Track leads and customer opportunities through customizable stages to keep your sales workflow organized.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <ShieldCheck className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-foreground">Meta Cloud API Certified</h3>
-              <p className="text-xs text-muted-foreground">
-                Direct integration with Meta Cloud API infrastructure guarantees 99.9% message uptime and zero risk of unofficial account bans.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <Globe className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-foreground">Multi-Language Ready</h3>
-              <p className="text-xs text-muted-foreground">
-                Fully localized in English, Spanish, Korean, and Portuguese with automatic timezone and currency formatting.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Footer Section */}
-      <section className="border-t border-border bg-card/60 py-16 px-6 text-center">
+      {/* Bottom CTA */}
+      <section className="border-b border-zinc-800/80 bg-zinc-950/60 py-20 px-6 text-center">
         <div className="mx-auto max-w-3xl space-y-6">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-foreground">
-            Ready to upgrade your WhatsApp communication?
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+            Run your WhatsApp business from one inbox today.
           </h2>
-          <p className="text-sm text-muted-foreground">
-            Join growing businesses using Wamic CRM to deliver fast, verified customer support.
+          <p className="text-zinc-400 text-base">
+            Start organizing your customer chats, automating replies, and closing deals.
           </p>
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link href="/signup">
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Get Started Today
+              <Button
+                size="lg"
+                className="gap-2 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 h-12 px-8 text-base shadow-xl shadow-emerald-500/20"
+              >
+                <span>Get started</span>
+                <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/login">
-              <Button size="lg" variant="outline" className="border-border">
-                Sign In
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800/80 h-12 px-8 text-base"
+              >
+                Sign in
               </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Main Footer */}
-      <footer className="mt-auto border-t border-border bg-background py-10 px-6">
-        <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-muted-foreground">
+      {/* Footer */}
+      <footer className="mt-auto bg-[#050608] py-10 px-6">
+        <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-zinc-500">
           <div className="flex flex-col items-center md:items-start gap-2">
             <Logo size="sm" />
-            <p className="text-xs">
-              © {new Date().getFullYear()} AmicGen Inc. All rights reserved.
-            </p>
-            <p className="text-xs">
-              Contact: <a href="mailto:amicgen.com@gmail.com" className="text-primary hover:underline">amicgen.com@gmail.com</a>
+            <p>© {new Date().getFullYear()} AmicGen Inc. All rights reserved.</p>
+            <p>
+              Support: <a href="mailto:amicgen.com@gmail.com" className="text-zinc-400 hover:underline">amicgen.com@gmail.com</a>
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs">
-            <Link href="/privacy" className="hover:text-foreground hover:underline">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link href="/privacy" className="hover:text-zinc-300 hover:underline">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-foreground hover:underline">
+            <Link href="/terms" className="hover:text-zinc-300 hover:underline">
               Terms of Service
             </Link>
-            <Link href="/login" className="hover:text-foreground hover:underline">
+            <Link href="/login" className="hover:text-zinc-300 hover:underline">
               Login
             </Link>
-            <Link href="/signup" className="hover:text-foreground hover:underline">
+            <Link href="/signup" className="hover:text-zinc-300 hover:underline">
               Create Account
             </Link>
-            <a href="https://wamic.amicgen.com" className="hover:text-foreground hover:underline">
-              https://wamic.amicgen.com
+            <a href="https://wamic.amicgen.com" className="hover:text-zinc-300 hover:underline">
+              wamic.amicgen.com
             </a>
           </div>
         </div>
