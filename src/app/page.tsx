@@ -31,20 +31,9 @@ export default function HomePage() {
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#07080a]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2">
-              <Logo size="md" forceMode="dark" priority />
-            </Link>
-            <a
-              href="https://amicgen.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-zinc-900/90 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
-            >
-              <span>by AmicGen</span>
-              <ArrowUpRight className="h-3 w-3 text-zinc-500" />
-            </a>
-          </div>
+          <Link href="/" className="flex items-center gap-2">
+            <Logo size="md" forceMode="dark" priority />
+          </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
             <a href="#replace" className="hover:text-white transition-colors">
@@ -492,9 +481,6 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="https://amicgen.com" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 hover:underline">
-              AmicGen Agency
-            </a>
             <Link href="/privacy" className="hover:text-zinc-300 hover:underline">
               Privacy Policy
             </Link>
