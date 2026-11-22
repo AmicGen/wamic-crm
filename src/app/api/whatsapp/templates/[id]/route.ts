@@ -274,7 +274,11 @@ export async function DELETE(
       return NextResponse.json({ error: t('templates.notFound') }, { status: 404 })
     }
 
-    if (existing.meta_template_id && !isDryRun()) {
+    if (
+      existing.meta_template_id &&
+      !existing.meta_template_id.startsWith('dry-run-') &&
+      !isDryRun()
+    ) {
       const { data: config, error: configError } = await supabase
         .from('whatsapp_config')
         .select('*')
