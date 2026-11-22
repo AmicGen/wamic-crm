@@ -178,8 +178,9 @@ export async function POST(request: Request) {
     const existingDraftId = existing?.id ?? null
 
     const dryRun =
-      process.env.WHATSAPP_TEMPLATES_DRY_RUN === 'true' ||
-      process.env.WHATSAPP_TEMPLATES_DRY_RUN === '1'
+      process.env.NODE_ENV !== 'production' &&
+      (process.env.WHATSAPP_TEMPLATES_DRY_RUN === 'true' ||
+        process.env.WHATSAPP_TEMPLATES_DRY_RUN === '1')
 
     let metaTemplateId: string
     let metaStatus: string

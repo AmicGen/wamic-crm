@@ -55,8 +55,9 @@ const UUID_RE =
 
 function isDryRun(): boolean {
   return (
-    process.env.WHATSAPP_TEMPLATES_DRY_RUN === 'true' ||
-    process.env.WHATSAPP_TEMPLATES_DRY_RUN === '1'
+    process.env.NODE_ENV !== 'production' &&
+    (process.env.WHATSAPP_TEMPLATES_DRY_RUN === 'true' ||
+      process.env.WHATSAPP_TEMPLATES_DRY_RUN === '1')
   )
 }
 
