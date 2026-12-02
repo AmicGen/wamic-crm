@@ -55,12 +55,26 @@ export function verifyMetaWebhookSignature(
   rawBody: string,
   signatureHeader: string | null,
 ): boolean {
-  const secrets = parseAppSecrets(process.env.META_APP_SECRET)
+  return verifyMetaWebhookSignatureWithSecrets(rawBody, signatureHeader, [])
+}
+
+/**
+ * Verify X-Hub-Signature-256 against the platform `META_APP_SECRET` env var(s)
+ * plus any workspace-specific `extraSecrets` decrypted from `whatsapp_config`.
+ * Always fails closed when no candidate secrets are available.
+ */
+export function verifyMetaWebhookSignatureWithSecrets(
+  rawBody: string,
+  signatureHeader: string | null,
+  extraSecrets: string[],
+): boolean {
+  const secrets = [
+    ...parseAppSecrets(process.env.META_APP_SECRET),
+    ...extraSecrets.map((s) => s.trim()).filter((s) => s.length > 0),
+  ]
   if (secrets.length === 0) {
     console.error(
-      '[webhook] META_APP_SECRET is not set — rejecting request. ' +
-        'Configure the env var (Meta → App Settings → Basic → App Secret) ' +
-        'to enable signature verification.',
+      '[webhook] META_APP_SECRET is not set and no workspace app_secret matched — rejecting request.',
     )
     return false
   }
@@ -68,15 +82,56 @@ export function verifyMetaWebhookSignature(
   if (!signatureHeader) return false
   if (!signatureHeader.startsWith('sha256=')) return false
 
-  // Deliberately no early return inside the loop's compare: every
-  // candidate is checked with timingSafeEqual, and the loop cost is
-  // proportional to the number of configured apps (public knowledge
-  // from the operator's point of view), not to the secret contents.
   let ok = false
   for (const secret of secrets) {
     if (signatureMatches(rawBody, signatureHeader, secret)) ok = true
   }
   return ok
+}
+
+/**
+ * Extract `phone_number_id` and `waba_id` candidates from a raw Meta webhook
+ * payload so the webhook handler can look up workspace-level `app_secret` rows
+ * without trusting unverified fields for anything other than secret lookup.
+ */
+export function extractMetaRoutingIds(rawBody: string): {
+  phoneNumberIds: string[]
+  wabaIds: string[]
+} {
+  const phoneSet = new Set<string>()
+  const wabaSet = new Set<string>()
+  try {
+    const parsed = JSON.parse(rawBody) as {
+      entry?: Array<{
+        id?: unknown
+        changes?: Array<{
+          value?: { metadata?: { phone_number_id?: unknown } }
+        }>
+      }>
+    }
+    if (!Array.isArray(parsed?.entry)) {
+      return { phoneNumberIds: [], wabaIds: [] }
+    }
+    for (const entry of parsed.entry) {
+      if (typeof entry?.id === 'string' && /^\d+$/.test(entry.id)) {
+        wabaSet.add(entry.id)
+      }
+      if (Array.isArray(entry?.changes)) {
+        for (const change of entry.changes) {
+          const pid = change?.value?.metadata?.phone_number_id
+          if (typeof pid === 'string' && /^\d+$/.test(pid)) {
+            phoneSet.add(pid)
+          }
+        }
+      }
+    }
+  } catch {
+    // Malformed JSON is rejected later; return empty routing sets.
+  }
+  return {
+    phoneNumberIds: Array.from(phoneSet),
+    wabaIds: Array.from(wabaSet),
+  }
 }
 
 export function verifyTokenMatches(stored: string, presented: string): boolean {

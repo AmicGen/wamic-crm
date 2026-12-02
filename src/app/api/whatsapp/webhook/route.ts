@@ -15,7 +15,9 @@ import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe'
 import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import {
+  extractMetaRoutingIds,
   verifyMetaWebhookSignature,
+  verifyMetaWebhookSignatureWithSecrets,
   verifyTokenMatches,
 } from '@/lib/whatsapp/webhook-signature'
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
@@ -237,7 +239,48 @@ export async function POST(request: Request) {
   }
   const signature = request.headers.get('x-hub-signature-256')
 
-  if (!verifyMetaWebhookSignature(rawBody, signature)) {
+  let signatureValid = verifyMetaWebhookSignature(rawBody, signature)
+  if (!signatureValid && signature && signature.startsWith('sha256=')) {
+    // Fallback for workspaces using their own Meta App Secret stored in
+    // whatsapp_config (encrypted). Look up candidate rows by phone_number_id
+    // or waba_id, decrypt their app_secret, and verify in constant time.
+    const { phoneNumberIds, wabaIds } = extractMetaRoutingIds(rawBody)
+    if (phoneNumberIds.length > 0 || wabaIds.length > 0) {
+      const filters: string[] = []
+      if (phoneNumberIds.length > 0) {
+        filters.push(`phone_number_id.in.(${phoneNumberIds.join(',')})`)
+      }
+      if (wabaIds.length > 0) {
+        filters.push(`waba_id.in.(${wabaIds.join(',')})`)
+      }
+      const { data: secretRows } = await supabaseAdmin()
+        .from('whatsapp_config')
+        .select('app_secret')
+        .or(filters.join(','))
+        .not('app_secret', 'is', null)
+
+      const extraSecrets: string[] = []
+      if (Array.isArray(secretRows)) {
+        for (const row of secretRows) {
+          if (!row?.app_secret) continue
+          try {
+            extraSecrets.push(decrypt(row.app_secret))
+          } catch {
+            // Skip malformed / wrong-key row
+          }
+        }
+      }
+      if (extraSecrets.length > 0) {
+        signatureValid = verifyMetaWebhookSignatureWithSecrets(
+          rawBody,
+          signature,
+          extraSecrets
+        )
+      }
+    }
+  }
+
+  if (!signatureValid) {
     // 401 (not 200) — we want Meta's delivery dashboard to show failures
     // loudly if a misconfiguration causes signatures to stop matching,
     // rather than silently eating events.

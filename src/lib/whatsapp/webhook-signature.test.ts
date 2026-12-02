@@ -1,8 +1,10 @@
 import crypto from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  extractMetaRoutingIds,
   parseAppSecrets,
   verifyMetaWebhookSignature,
+  verifyMetaWebhookSignatureWithSecrets,
   verifyTokenMatches,
 } from "./webhook-signature";
 
@@ -148,5 +150,40 @@ describe("verifyTokenMatches", () => {
   it("does not treat NUL padding as equal", () => {
     expect(verifyTokenMatches("abc", "\0abc")).toBe(false);
     expect(verifyTokenMatches("abc", "abc\0")).toBe(false);
+  });
+});
+
+describe("verifyMetaWebhookSignatureWithSecrets", () => {
+  it("accepts a signature matching a workspace-level secret", () => {
+    const body = JSON.stringify({
+      entry: [{ id: "123456", changes: [{ value: { metadata: { phone_number_id: "987654" } } }] }],
+    });
+    const header = signedHeader(body, "tenant-custom-secret");
+    expect(verifyMetaWebhookSignatureWithSecrets(body, header, ["tenant-custom-secret"])).toBe(true);
+    expect(verifyMetaWebhookSignatureWithSecrets(body, header, ["other-secret"])).toBe(false);
+  });
+});
+
+describe("extractMetaRoutingIds", () => {
+  it("extracts numeric phone_number_id and waba_id values", () => {
+    const body = JSON.stringify({
+      entry: [
+        {
+          id: "111222333",
+          changes: [{ value: { metadata: { phone_number_id: "444555666" } } }],
+        },
+      ],
+    });
+    expect(extractMetaRoutingIds(body)).toEqual({
+      phoneNumberIds: ["444555666"],
+      wabaIds: ["111222333"],
+    });
+  });
+
+  it("ignores malformed JSON and non-numeric IDs", () => {
+    expect(extractMetaRoutingIds("not-json")).toEqual({ phoneNumberIds: [], wabaIds: [] });
+    expect(
+      extractMetaRoutingIds(JSON.stringify({ entry: [{ id: "abc", changes: [{ value: { metadata: { phone_number_id: "123abc" } } }] }] })),
+    ).toEqual({ phoneNumberIds: [], wabaIds: [] });
   });
 });

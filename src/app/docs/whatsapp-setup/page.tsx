@@ -205,6 +205,13 @@ export default function WhatsAppSetupPage() {
             <strong>Permanent Access Token</strong> from Step 3.
           </li>
           <li>
+            <strong>Meta App Secret (if using your own Meta App):</strong> Copy your{" "}
+            <strong>App Secret</strong> from{" "}
+            <strong>Meta for Developers → App Settings → Basic</strong> and paste it into
+            the <strong>Meta App Secret</strong> field. Wamic encrypts it per workspace so
+            incoming webhooks are verified automatically — no server env edits needed.
+          </li>
+          <li>
             Enter any custom <strong>Verify Token</strong> (for example:{" "}
             <code className="font-mono text-emerald-300">wamic_verify_my_secret_123</code>
             ) — you will paste this exact string into Meta in the next step.
