@@ -45,6 +45,9 @@ export default function HomePage() {
             <a href="#compliance" className="hover:text-white transition-colors">
               Security
             </a>
+            <Link href="/docs" className="hover:text-white transition-colors">
+              Docs
+            </Link>
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy
             </Link>
@@ -481,6 +484,9 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link href="/docs" className="hover:text-zinc-300 hover:underline">
+              Docs
+            </Link>
             <Link href="/privacy" className="hover:text-zinc-300 hover:underline">
               Privacy Policy
             </Link>
